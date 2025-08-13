@@ -1,0 +1,224 @@
+/* AI Predictions and Daily Statistics Styling */
+
+/* Detailed Prediction Display */
+.detailed-prediction {
+    margin-top: 10px;
+    padding: 15px;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    border-radius: 10px;
+    color: white;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    animation: slideIn 0.3s ease-out;
+}
+
+.prediction-details {
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+.prediction-message {
+    font-weight: bold;
+    font-size: 16px;
+    margin-bottom: 8px;
+    color: #fff;
+}
+
+.prediction-confidence {
+    background: rgba(255, 255, 255, 0.2);
+    padding: 5px 10px;
+    border-radius: 15px;
+    display: inline-block;
+    margin: 5px 0;
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.prediction-reasoning {
+    margin-top: 10px;
+    padding: 10px;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 8px;
+    border-left: 4px solid #4CAF50;
+    font-style: italic;
+}
+
+.lunch-break-notice {
+    margin-top: 8px;
+    padding: 8px 12px;
+    background: rgba(255, 193, 7, 0.2);
+    border: 1px solid #FFC107;
+    border-radius: 6px;
+    color: #FFC107;
+    font-weight: 500;
+}
+
+/* Visual Warning Indicators */
+.lunch-break-warning {
+    color: #FF9800 !important;
+    font-weight: bold;
+    animation: pulse 2s infinite;
+}
+
+.next-day-warning {
+    color: #F44336 !important;
+    font-weight: bold;
+    animation: pulse 2s infinite;
+}
+
+/* Daily Statistics Section */
+.daily-statistics {
+    margin: 20px 0;
+    padding: 20px;
+    background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+    border-radius: 15px;
+    color: white;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+}
+
+.stats-container h3 {
+    margin: 0 0 15px 0;
+    text-align: center;
+    font-size: 20px;
+    font-weight: 600;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 15px;
+}
+
+.stat-item {
+    background: rgba(255, 255, 255, 0.15);
+    padding: 15px;
+    border-radius: 10px;
+    text-align: center;
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.stat-item:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.2);
+}
+
+.stat-label {
+    display: block;
+    font-size: 14px;
+    font-weight: 500;
+    margin-bottom: 8px;
+    opacity: 0.9;
+}
+
+.stat-value {
+    display: block;
+    font-size: 24px;
+    font-weight: bold;
+    color: #fff;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+/* AI Confidence Indicators */
+.confidence-high {
+    background: linear-gradient(135deg, #4CAF50, #45a049);
+}
+
+.confidence-medium {
+    background: linear-gradient(135deg, #FF9800, #F57C00);
+}
+
+.confidence-low {
+    background: linear-gradient(135deg, #F44336, #D32F2F);
+}
+
+/* Loading States */
+.loading-prediction {
+    display: inline-block;
+    width: 20px;
+    height: 20px;
+    border: 3px solid rgba(255, 255, 255, 0.3);
+    border-radius: 50%;
+    border-top-color: #fff;
+    animation: spin 1s ease-in-out infinite;
+}
+
+/* Animations */
+@keyframes slideIn {
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes pulse {
+    0% {
+        opacity: 1;
+    }
+    50% {
+        opacity: 0.7;
+    }
+    100% {
+        opacity: 1;
+    }
+}
+
+@keyframes spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .stats-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .detailed-prediction {
+        margin: 10px 0;
+        padding: 12px;
+    }
+    
+    .prediction-message {
+        font-size: 14px;
+    }
+    
+    .stat-value {
+        font-size: 20px;
+    }
+}
+
+/* Dark Mode Support */
+@media (prefers-color-scheme: dark) {
+    .detailed-prediction {
+        background: linear-gradient(135deg, #2c3e50 0%, #34495e 100%);
+    }
+    
+    .daily-statistics {
+        background: linear-gradient(135deg, #2c3e50 0%, #34495e 100%);
+    }
+}
+
+/* Accessibility */
+.detailed-prediction:focus,
+.stat-item:focus {
+    outline: 2px solid #fff;
+    outline-offset: 2px;
+}
+
+/* Print Styles */
+@media print {
+    .detailed-prediction,
+    .daily-statistics {
+        background: white !important;
+        color: black !important;
+        box-shadow: none !important;
+    }
+}
